@@ -20,7 +20,19 @@ Copilot 风格的 **压缩对话** 按钮。**纯插件，无需修改安装包�
 
 ## 安装
 
-### 下载 Release（推荐）
+### 从 npm 安装（推荐）
+
+在 DSH **插件 → 添加插件** 中，使用 npm 包名安装：
+
+```text
+dsh-manual-compact-button
+```
+
+需要固定版本时填写 `dsh-manual-compact-button@1.1.0`，然后启用 **手动压缩上下文**。
+包页面：[npm](https://www.npmjs.com/package/dsh-manual-compact-button)。不要只在任意目录执行
+`npm install`：插件必须通过 DSH 的插件管理器安装到当前配置中。
+
+### 下载 Release
 
 1. 打开 [Releases](https://github.com/fqscfqj/dsh-manual-compact-button/releases/latest)，下载 `dsh-manual-compact-button-1.1.0.zip`。
 2. 解压到固定目录，确认该目录包含 `package.json`、`client.js` 和 `cordis.patch.yml`。
@@ -39,6 +51,7 @@ git clone https://github.com/fqscfqj/dsh-manual-compact-button.git
 
 ### 更新与卸载
 
+- npm 安装：通过 DSH 插件管理器更新到所需版本，再重新启用插件。
 - Git 安装：在插件目录运行 `git pull --ff-only`，然后在 DSH 插件页重新启用插件，以触发重新加载。
 - ZIP 安装：下载新版本并解压到新目录，移除旧插件后安装新目录；保留原目录，直到旧插件移除完成。
 - 禁用或移除插件后，原生上下文读数及浮窗自动恢复，不需要还原 DSH 安装文件。
@@ -140,7 +153,9 @@ npm pack --dry-run
 A plugin-only manual context compaction button for DeepSeek Harness. It matches the current context usage popover
 and adds a Copilot-style **Compact conversation** action. No DSH rebuild or installation-file patch is required.
 
-Download the ZIP from [Releases](https://github.com/fqscfqj/dsh-manual-compact-button/releases/latest), extract it to a
+Install `dsh-manual-compact-button` (or `dsh-manual-compact-button@1.1.0`) through the DSH plugin manager.
+The package is available on [npm](https://www.npmjs.com/package/dsh-manual-compact-button).
+Alternatively, download the ZIP from [Releases](https://github.com/fqscfqj/dsh-manual-compact-button/releases/latest), extract it to a
 permanent directory, and select that directory in **Plugins → Add plugin**. Keep the directory after installation.
 Open a conversation, wait until it is idle, click the context percentage, then click **Compact conversation**.
 
