@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Manual context compaction",
+    "description": "Matches the current DSH context popover style and adds a Copilot-style Compact conversation button. Runs the official /compact command when idle without touching the draft, with progress and results. Plugin-only: no DSH rebuild required. Disable to restore the original popover."
+  }
+}

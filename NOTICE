@@ -1,0 +1,12 @@
+DSH manual compact button
+Copyright (c) 2026 fqscfqj
+
+The context meter styles and presentation logic in client.js are adapted from
+DeepSeek Harness, @deepseek-ai/dsh-client-ui-conversation 0.3.0-rc.3:
+https://github.com/deepseek-ai/deepseek-harness
+Copyright (c) 2026 DeepSeek
+Licensed under the MIT License; the notice is preserved in LICENSE.
+
+The plugin icon is original project artwork. No Microsoft Copilot logo or
+third-party screenshot is included. This is an independent community plugin,
+not an official DeepSeek or Microsoft product.

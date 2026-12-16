@@ -1,0 +1,4 @@
+- insert:
+    - id: manual-compact-button
+      name: dsh-manual-compact-button
+      config: {}
