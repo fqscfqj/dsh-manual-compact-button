@@ -30,6 +30,13 @@ test('keeps the headline percentage suffix singular and restores keyboard focus'
   assert.match(source, /dsh-mcb-live/);
   assert.match(source, /operation\.busy && h\('span', \{ className: 'dsh-mcb-busy'/);
 });
+test('renders no command result text in the popover', () => {
+  assert.doesNotMatch(source, /notice/);
+  assert.doesNotMatch(source, /result\.(text|kind)/);
+  assert.doesNotMatch(source, /dsh-mcb-error/);
+  assert.match(source, /reason && !operation\.busy/);
+  assert.match(source, /publish\(\{ busy: false \}\)/);
+});
 test('does not import private DSH Client packages or install another React', () => {
   assert.deepEqual([...source.matchAll(/require\('([^']+)'\)/g)].map(m => m[1]), ['react']);
   assert.equal(manifest.dependencies, undefined);

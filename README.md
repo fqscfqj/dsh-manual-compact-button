@@ -14,7 +14,7 @@ Copilot 风格的 **压缩对话** 按钮。**纯插件，无需修改安装包�
 - **原生风格**：沿用当前 DSH 的浮窗宽度、内边距、圆角、菜单材质、阴影、字体、色条和定位规则。
 - **官方压缩**：执行 `/compact`，不实现另一套摘要算法，不添加自动压缩策略。
 - **草稿不变**：不提交普通消息、不清空输入内容或附件。
-- **执行反馈**：显示进度、成功和错误结果，防止重复点击；关闭浮窗后仍保留进行中状态及结果。
+- **执行反馈**：显示进度并防止重复点击；关闭浮窗后仍保留进行中状态。压缩结果和错误由主界面会话呈现，浮窗不再重复显示。
 - **可访问性**：键盘打开可进入按钮，Escape 关闭并返回触发器；有常驻读屏状态提示及减少动态效果支持。
 - **中英界面**：插件按钮和提示有中文、英文文案，使用 DSH 主题变量适配亮暗主题。
 
@@ -64,7 +64,7 @@ git clone https://github.com/fqscfqj/dsh-manual-compact-button.git
 1. 打开已有会话，等待智能体停止运行。
 2. 点击上下文百分比，查看系统提示词、工具定义、对话消息的用量。
 3. 点击浮窗底部 **压缩对话**。
-4. 等待官方压缩完成，查看浮窗中的结果。压缩中关闭浮窗不会撤销操作，百分比旁的小圆点仍提示正在压缩。
+4. 等待官方压缩完成，结果和错误在主界面会话中查看。压缩中关闭浮窗不会撤销操作，百分比旁的小圆点仍提示正在压缩。
 
 | 状态 | 行为 |
 | --- | --- |
@@ -72,11 +72,12 @@ git clone https://github.com/fqscfqj/dsh-manual-compact-button.git
 | 智能体运行中或有待发送请求 | 按钮不可执行，显示“会话空闲时可压缩” |
 | 压缩执行中 | 显示进度，阻止重复提交 |
 | 会话未就绪、已移除、子智能体或只读 | 不允许执行 |
-| 没有可压缩历史 | 显示官方结果，不强行改动上下文 |
-| 命令缺失、传输或压缩失败 | 显示缺失提示或官方错误 |
+| 没有可压缩历史 | 不改动上下文，由主界面显示官方结果 |
+| 命令缺失、传输或压缩失败 | 不改动上下文，由主界面显示官方错误 |
 
 官方 `/compact` 会摘要并替换适合压缩的较早历史，保留近期内容。摘要可能调用当前模型并产生费用；
-它不是删除整个会话，也不保证每次都能降低 token 用量。官方返回的结果文本保持原文，部分为英文。
+它不是删除整个会话，也不保证每次都能降低 token 用量。浮窗不展示官方返回的结果文本，
+压缩数量、结果和错误都以主界面会话消息为准。
 
 ## 兼容性与实现
 
@@ -129,7 +130,7 @@ npm test
 npm pack --dry-run
 ```
 
-目前有 6 项静态契约测试，覆盖官方接口、原生样式参数、资源、主题、键盘/状态标记和清理约束。
+目前有 7 项静态契约测试，覆盖官方接口、原生样式参数、资源、主题、键盘/状态标记、结果文案约束和清理约束。
 这些测试不等同于真实浏览器交互测试。GitHub Actions 在推送、拉取请求和版本标签时执行检查。
 
 | 文件 | 用途 |
@@ -162,6 +163,7 @@ Alternatively, download the ZIP from [Releases](https://github.com/fqscfqj/dsh-m
 permanent directory, and select that directory in **Plugins → Add plugin**. Keep the directory after installation.
 Open a conversation, wait until it is idle, click the context percentage, then click **Compact conversation**.
 
-The action calls the official `/compact` command, preserves the draft, shows progress and results, and does not add
-automatic compaction. Verified against DSH `0.3.0-rc.3`; later UI changes may require an update. Static tests and the
-light-theme button/busy-state display have been checked; a complete dynamic compaction and dark-theme audit remain pending.
+The action calls the official `/compact` command, preserves the draft, shows progress while running, and does not add
+automatic compaction. The popover keeps no result text; outcomes and errors stay in the main conversation. Verified
+against DSH `0.3.0-rc.3`; later UI changes may require an update. Static tests and the light-theme button/busy-state
+display have been checked; a complete dynamic compaction and dark-theme audit remain pending.

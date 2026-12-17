@@ -9,12 +9,11 @@ window.__ModuleLoader__.load({
         used: 'Context used', aria: '{percent} of context used', system: 'System prompt', tools: 'Tool definitions', messages: 'Conversation',
         compact: 'Compact conversation', working: 'Compacting…', idle: 'Available when the conversation is idle',
         notReady: 'The session is not ready', denied: 'This conversation is read-only',
-        missing: 'The /compact command is not available in this session', done: 'Compaction finished', failed: 'Compaction failed',
       },
       zh: {
         used: '上下文已用', aria: '上下文已用 {percent}', system: '系统提示词', tools: '工具定义', messages: '对话消息',
         compact: '压缩对话', working: '正在压缩…', idle: '会话空闲时可压缩', notReady: '会话尚未就绪',
-        denied: '当前会话为只读', missing: '当前会话没有可用的 /compact 命令', done: '压缩完成', failed: '压缩失败',
+        denied: '当前会话为只读',
       },
     };
     const css = [
@@ -58,7 +57,6 @@ window.__ModuleLoader__.load({
       '.dsh-mcb-button:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}',
       '.dsh-mcb-button[aria-disabled=true]{cursor:not-allowed;color:var(--dsw-alias-label-secondary);opacity:.6}',
       '.dsh-mcb-note{margin:6px 0 0;overflow-wrap:anywhere;font-size:12px;line-height:18px;color:var(--dsw-alias-label-secondary)}',
-      '.dsh-mcb-error{color:var(--dsw-alias-state-error-primary)}',
       '.dsh-mcb-progress{height:2px;overflow:hidden;border-radius:2px;margin-top:8px;background:var(--dsw-alias-bg-layer-2)}',
       '.dsh-mcb-progress:after{content:"";display:block;width:35%;height:100%;background:var(--dsw-alias-brand-primary);animation:dsh-mcb-progress 1.2s ease-in-out infinite}',
       '@keyframes dsh-mcb-progress{from{transform:translateX(-100%)}to{transform:translateX(390%)}}',
@@ -118,7 +116,7 @@ window.__ModuleLoader__.load({
       return h('span', { className: 'dsh-mcb-root', ref: root, style: { anchorName } },
         h('style', null, css),
         h('span', { className: 'dsh-mcb-live', role: 'status', 'aria-live': 'polite', 'aria-atomic': true },
-          operation.busy ? t('working') : operation.notice ? (operation.notice.key ? t(operation.notice.key) : operation.notice.text) : ''),
+          operation.busy ? t('working') : ''),
         h('button', {
           type: 'button', className: 'dsh-mcb-trigger', ref: trigger, title: t('aria', { percent: `${percent}%` }),
           'aria-label': `${t('aria', { percent: `${percent}%` })}${operation.busy ? ` · ${t('working')}` : ''}`,
@@ -166,15 +164,11 @@ window.__ModuleLoader__.load({
         }, operation.busy ? t('working') : t('compact')),
         operation.busy && h('div', { className: 'dsh-mcb-progress', role: 'progressbar', 'aria-label': t('working') }),
         reason && !operation.busy && h('p', { className: 'dsh-mcb-note' }, reason),
-        h('div', null,
-          operation.busy ? h('p', { className: 'dsh-mcb-note' }, t('working')) : operation.notice && h('p', {
-            className: `dsh-mcb-note${operation.notice.error ? ' dsh-mcb-error' : ''}`,
-          }, operation.notice.key ? t(operation.notice.key) : operation.notice.text)),
       );
     }
 
     function createOperation(execute) {
-      let state = { busy: false, notice: null };
+      let state = { busy: false };
       let disposed = false;
       const listeners = new Set();
       const publish = next => {
@@ -188,18 +182,15 @@ window.__ModuleLoader__.load({
         dispose: () => { disposed = true; listeners.clear(); },
         async run() {
           if (disposed || state.busy) return;
-          publish({ busy: true, notice: null });
+          publish({ busy: true });
           try {
-            const response = await execute();
-            if (!response.ok) throw new Error(response.error.message || response.error.code);
-            const result = response.value?.result;
-            publish({ busy: false, notice: result ? {
-              error: result.kind === 'error', ...(result.text ? { text: result.text } : { key: 'done' }),
-            } : { error: true, key: 'missing' } });
-          } catch (error) {
-            publish({ busy: false, notice: { error: true,
-              ...(error instanceof Error ? { text: error.message } : { key: 'failed' }),
-            } });
+            // The conversation already reports the outcome, so the popover
+            // keeps no result text. The failure is swallowed on purpose.
+            await execute();
+          } catch {
+            // Intentionally empty: nothing to show here.
+          } finally {
+            publish({ busy: false });
           }
         },
       };
