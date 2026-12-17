@@ -1,6 +1,6 @@
 {
   "name": "dsh-manual-compact-button",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "A Copilot-style manual context compaction button in the context usage popover.",
   "author": "fqscfqj",
   "homepage": "https://github.com/fqscfqj/dsh-manual-compact-button#readme",
