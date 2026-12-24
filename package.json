@@ -1,6 +1,6 @@
 {
   "name": "dsh-manual-compact-button",
-  "version": "1.1.1",
+  "version": "2.0.0",
   "description": "A Copilot-style manual context compaction button in the context usage popover.",
   "author": "fqscfqj",
   "homepage": "https://github.com/fqscfqj/dsh-manual-compact-button#readme",
@@ -9,7 +9,7 @@
   "keywords": ["dsh", "deepseek-harness", "deepseek", "plugin", "context-window", "context-compaction", "compact", "copilot-style"],
   "type": "module",
   "license": "MIT",
-  "engines": { "dsh": "^0.3.0-rc.3" },
+  "engines": { "dsh": ">=0.4.0-0 <0.5.0-0" },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -18,6 +18,7 @@
   },
   "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "README.md", "CHANGELOG.md", "LICENSE", "NOTICE"],
   "scripts": { "test": "node --test test/*.test.js", "check": "node --check index.js && node --check client.js" },
+  "devDependencies": { "semver": "^7.8.6" },
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml" },
     "client": {

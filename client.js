@@ -30,7 +30,7 @@ window.__ModuleLoader__.load({
       '@media(hover:hover){.dsh-mcb-trigger:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-secondary)}}',
       '.dsh-mcb-track{fill:none;stroke:var(--dsw-alias-border-l3);stroke-width:2}',
       '.dsh-mcb-fill{fill:none;stroke:var(--dsw-alias-label-tertiary);stroke-width:2;stroke-linecap:round}',
-      '.dsh-mcb-panel{position:fixed;z-index:1100;box-sizing:border-box;width:min(264px,calc(100vw - 24px));padding:12px;border:0;border-radius:var(--dsw-radius-lg);background:var(--dsw-specific-menu);backdrop-filter:var(--dsw-menu-backdrop-filter);--dsw-elevation-stroke-color:var(--dsw-alias-border-l1);box-shadow:var(--dsw-elevation-prominent);font-size:12px;line-height:20px;color:var(--dsw-alias-label-secondary);cursor:default;max-width:calc(100vw - 24px);max-height:calc(100dvh - 12px - max(12px,var(--dsh-frame-overlay-top,12px)));overflow-x:hidden;overflow-y:auto;--dsh-scrollbar-thumb:var(--dsw-alias-scrollbar-bg-l2);--dsh-scrollbar-thumb-hover:var(--dsw-alias-scrollbar-hover-l2);position-area:none;top:max(12px,var(--dsh-frame-overlay-top,12px));bottom:calc(anchor(top) + 8px);left:anchor(left);right:12px;position-try-fallbacks:--dsh-mcb-window,--dsh-mcb-opposite,--dsh-mcb-wide-opposite,--dsh-mcb-tall,--dsh-mcb-viewport;align-self:end;justify-self:start;height:fit-content;min-height:0;margin:0}',
+      '.dsh-mcb-panel{position:fixed;z-index:1100;box-sizing:border-box;width:min(264px,calc(100vw - 24px));padding:12px;border:0;border-radius:var(--dsw-radius-lg);background:var(--dsw-specific-menu);backdrop-filter:var(--dsw-menu-backdrop-filter);--dsw-elevation-stroke-color:var(--dsw-alias-border-l1);box-shadow:var(--dsw-elevation-prominent);font-size:12px;line-height:20px;color:var(--dsw-alias-label-secondary);cursor:default;max-width:calc(100vw - 24px);max-height:calc(100dvh - 12px - max(12px,var(--dsh-frame-overlay-top,12px)));overflow-x:hidden;overflow-y:auto;--dsh-scrollbar-thumb:var(--dsw-alias-scrollbar-bg-l2);--dsh-scrollbar-thumb-hover:var(--dsw-alias-scrollbar-hover-l2);position-area:top span-right;margin:max(12px,var(--dsh-frame-overlay-top,12px)) 12px 8px 0;align-self:end;justify-self:start;position-try-fallbacks:--dsh-mcb-window,flip-block,--dsh-mcb-window flip-block,--dsh-mcb-tall,--dsh-mcb-viewport;height:fit-content;min-height:0}',
       '.dsh-mcb-header{display:flex;align-items:center;gap:6px}',
       '.dsh-mcb-figures{margin-left:auto;font-weight:500;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-primary)}',
       '.dsh-mcb-percent{font-weight:500;color:var(--dsw-alias-label-primary)}',
@@ -46,11 +46,9 @@ window.__ModuleLoader__.load({
       '.dsh-mcb-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 0}',
       '.dsh-mcb-row dt{color:var(--dsw-alias-label-secondary)}',
       '.dsh-mcb-row dd{margin:0;font-variant-numeric:tabular-nums;color:var(--dsw-alias-label-primary)}',
-      '@position-try --dsh-mcb-window{position-area:none;top:max(12px,var(--dsh-frame-overlay-top,12px));bottom:calc(anchor(top) + 8px);left:12px;right:12px;margin:0;align-self:safe end;justify-self:safe end}',
-      '@position-try --dsh-mcb-opposite{top:calc(anchor(bottom) + 8px);bottom:12px;align-self:start}',
-      '@position-try --dsh-mcb-wide-opposite{top:calc(anchor(bottom) + 8px);bottom:12px;left:12px;right:12px;align-self:start;justify-self:safe end}',
-      '@position-try --dsh-mcb-tall{position-area:none;top:max(12px,var(--dsh-frame-overlay-top,12px));bottom:12px;left:anchor(left);right:12px;margin:0;align-self:safe start;justify-self:start}',
-      '@position-try --dsh-mcb-viewport{position-area:none;inset:max(12px,var(--dsh-frame-overlay-top,12px)) 12px 12px;margin:0;align-self:safe start;justify-self:safe end}',
+      '@position-try --dsh-mcb-window{position-area:top span-all;margin:max(12px,var(--dsh-frame-overlay-top,12px)) 12px 8px;align-self:safe end;justify-self:safe end}',
+      '@position-try --dsh-mcb-tall{position-area:span-all span-right;margin:max(12px,var(--dsh-frame-overlay-top,12px)) 12px 12px 0;align-self:safe start;justify-self:safe start}',
+      '@position-try --dsh-mcb-viewport{position-area:span-all;margin:max(12px,var(--dsh-frame-overlay-top,12px)) 12px 12px;align-self:safe start;justify-self:safe end}',
       '.dsh-mcb-action{margin-top:10px;font-family:inherit}',
       '.dsh-mcb-button{display:flex;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;width:100%;min-height:32px;padding:5px 12px;border:1px solid var(--dsw-alias-border-l2);border-radius:5px;background:transparent;color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;font-weight:500;line-height:20px;cursor:pointer}',
       '@media(hover:hover){.dsh-mcb-button:hover:not([aria-disabled=true]){background:var(--dsw-alias-bg-layer-2);border-color:var(--dsw-alias-label-secondary)}}',
@@ -197,7 +195,9 @@ window.__ModuleLoader__.load({
     }
 
     return {
-      inject: ['slots', 'locale', 'remote', 'remote.commands'],
+      // 0.4 namespaces associated Cordis services with `:`. The property
+      // access below stays dotted: ctx.remote.commands.execute(...).
+      inject: ['slots', 'locale', 'remote', 'remote:commands'],
       apply(ctx) {
         const operations = new Map();
         ctx.effect(() => () => { for (const operation of operations.values()) operation.dispose(); operations.clear(); });

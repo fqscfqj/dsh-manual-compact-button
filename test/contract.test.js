@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
+import semver from 'semver';
 
 const source = readFileSync(new URL('../client.js', import.meta.url), 'utf8');
 const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url)));
@@ -13,12 +14,22 @@ test('uses only the official argument-free command on the addressed session', ()
   assert.doesNotMatch(source, /conversation\.context\.actions/);
   assert.match(source, /contextPressure/);
 });
-test('matches native menu geometry, material, chart colors, and anchor positioning', () => {
+test('matches native 0.4 menu geometry, material, chart colors, and anchor positioning', () => {
   for (const marker of ['width:min(264px', 'padding:12px;border:0', '--dsw-specific-menu',
     '--dsw-elevation-prominent', '--dsw-radius-lg', '--dsw-alias-chart-system',
-    '--dsw-alias-chart-tools', '--dsw-alias-chart-messages', 'positionAnchor: anchorName']) assert.ok(source.includes(marker), marker);
+    '--dsw-alias-chart-tools', '--dsw-alias-chart-messages', 'positionAnchor: anchorName',
+    'position-area:top span-right', 'position-try-fallbacks:--dsh-mcb-window,flip-block,',
+    'margin:max(12px,var(--dsh-frame-overlay-top,12px)) 12px 8px 0',
+    '@position-try --dsh-mcb-window{position-area:top span-all;',
+    '@position-try --dsh-mcb-tall{position-area:span-all span-right;',
+    '@position-try --dsh-mcb-viewport{position-area:span-all;']) assert.ok(source.includes(marker), marker);
   assert.match(source, /projectedTokens \?\? pressure\?\.pressureTokens/);
   assert.match(source, /:has\(\.dsh-mcb-root\)/);
+});
+test('injects the 0.4 colon service key while keeping dotted property access', () => {
+  assert.match(source, /inject: \['slots', 'locale', 'remote', 'remote:commands'\]/);
+  assert.doesNotMatch(source, /['"]remote\.commands['"]/);
+  assert.match(source, /ctx\.remote\.commands\.execute\(sessionId, '\/compact', \[\]\)/);
 });
 test('keeps the headline percentage suffix singular and restores keyboard focus', () => {
   assert.ok(source.includes("aria: '上下文已用 {percent}'"));
@@ -50,7 +61,19 @@ test('package resources are present and localized', () => {
     assert.ok(data.meta.title && data.meta.description);
   }
   assert.equal(manifest.dsh.client.platform, 'web');
-  assert.equal(manifest.engines.dsh, '^0.3.0-rc.3');
+  assert.equal(manifest.engines.dsh, '>=0.4.0-0 <0.5.0-0');
+});
+test('declares every 0.4.x release and prerelease, and no other minor line', () => {
+  const range = manifest.engines.dsh;
+  const compatible = version => semver.satisfies(version, range, { includePrerelease: true });
+  for (const version of ['0.4.0-0', '0.4.0-alpha.0', '0.4.0-alpha.1', '0.4.0-beta.2',
+    '0.4.0-rc.1', '0.4.0', '0.4.1-alpha.1', '0.4.1', '0.4.9', '0.4.99-rc.1']) {
+    assert.equal(compatible(version), true, version);
+  }
+  for (const version of ['0.3.0-rc.3', '0.3.0', '0.3.99', '0.5.0-0', '0.5.0-alpha.0',
+    '0.5.0', '0.5.1', '1.0.0']) {
+    assert.equal(compatible(version), false, version);
+  }
 });
 test('cleans up plugin-owned operations and respects both themes', () => {
   assert.match(source, /operation\.dispose\(\)/);

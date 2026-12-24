@@ -1,5 +1,19 @@
 # 更新日志
 
+## 2.0.0 - 2026-12-24
+
+### 变更
+
+- 适配 DSH `0.4.x`：将 Cordis 关联子服务的注入键从 `remote.commands` 迁移为 `remote:commands`，继续通过 `ctx.remote.commands.execute(sessionId, '/compact', [])` 调用官方无参命令。
+- 浮窗定位同步 DSH 0.4 原生上下文浮窗：使用 `position-area: top span-right`、`flip-block`，以及窗口、高容器、视口三组回退规则；继续沿用原生菜单材质、圆角和主题变量。
+- `engines.dsh` 改为 `>=0.4.0-0 <0.5.0-0`，在 DSH 的 `includePrerelease` 判定下覆盖全部 0.4.x 预发布与正式版本，并拒绝 0.5.x。本版不再声明支持 0.3.x，0.3.x 用户请继续使用插件 1.1.x。
+- 新增 0.4 注入键、定位规则和 SemVer 边界契约测试；测试使用 `semver` 开发依赖，CI 在检查前执行 `npm ci`。运行时仍无第三方依赖，也没有构建步骤。
+
+### 验证范围
+
+- DSH `0.4.0-alpha.1`：插件通过兼容性检查，Client HMR 重载后在 `conversation.composer.dock` 中处于活跃状态。
+- `npm run check`、9 项契约测试与 `npm pack --dry-run` 通过。
+
 ## 1.1.1 - 2026-12-17
 
 ### 变更
