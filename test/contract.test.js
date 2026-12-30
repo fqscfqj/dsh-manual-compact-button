@@ -31,6 +31,10 @@ test('injects the 0.4 colon service key while keeping dotted property access', (
   assert.doesNotMatch(source, /['"]remote\.commands['"]/);
   assert.match(source, /ctx\.remote\.commands\.execute\(sessionId, '\/compact', \[\]\)/);
 });
+test('reads the 0.4.1 inbox snapshot and keeps a 0.4.0 fallback', () => {
+  assert.match(source, /const pending = useSession\(s => s\.inbox \? s\.inbox\.hasUnsettled : \(s\.pendingSubmissions\?\.length \?\? 0\) > 0\);/);
+  assert.doesNotMatch(source, /s\.pendingSubmissions\.length/);
+});
 test('keeps the headline percentage suffix singular and restores keyboard focus', () => {
   assert.ok(source.includes("aria: '上下文已用 {percent}'"));
   assert.ok(source.includes("aria: '{percent} of context used'"));

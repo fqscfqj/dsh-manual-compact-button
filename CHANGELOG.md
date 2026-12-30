@@ -1,5 +1,17 @@
 # 更新日志
 
+## 2.0.1 - 2026-12-30
+
+### 修正
+
+- 修复 DSH `0.4.1` 上上下文浮窗与压缩按钮不显示的问题：`SessionSnapshot` 已用对账后的 `inbox.hasUnsettled` 取代 `pendingSubmissions`，插件改为优先读取 `inbox.hasUnsettled`，并保留 `pendingSubmissions` 回退以继续兼容 `0.4.0`。
+- 新增第 10 项契约测试，约束新的会话快照读取方式，并禁止再次直接访问已移除的 `pendingSubmissions.length`。
+
+### 验证范围
+
+- DSH `0.4.1-alpha.1`：通过插件管理器加载 `2.0.1` 后，Client `conversation.composer.dock` 槽位处于活跃状态，上下文浮窗显示“压缩对话”按钮及会话运行中的“会话空闲时可压缩”提示。
+- `npm run check`、10 项契约测试与 `npm pack --dry-run` 通过。
+
 ## 2.0.0 - 2026-12-24
 
 ### 变更

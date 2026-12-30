@@ -22,13 +22,13 @@ Copilot 风格的 **压缩对话** 按钮。**纯插件，无需修改安装包�
 
 ### 从 npm 安装（推荐）
 
-正式版 `2.0.0` 已在 npm 上线，`latest` 指向该版本。`0.0.0-stage` 只是首次发布时由 npm 创建的占位包，请勿安装。
-DSH `0.3.x` 用户请继续使用 `1.1.x`；`2.0.0` 起适配并声明支持 DSH `0.4.x`。
+正式版 `2.0.1` 已在 npm 上线，`latest` 指向该版本。`0.0.0-stage` 只是首次发布时由 npm 创建的占位包，请勿安装。
+DSH `0.3.x` 用户请继续使用 `1.1.x`；`2.0.0` 起适配并声明支持 DSH `0.4.x`，`2.0.1` 修复 DSH `0.4.1` 的会话快照兼容并继续兼容 `0.4.0`。
 
 在 DSH **插件 → 添加插件** 中，使用 npm 包名安装：
 
 ```text
-dsh-manual-compact-button@2.0.0
+dsh-manual-compact-button@2.0.1
 ```
 
 填写以上固定版本，或使用 `dsh-manual-compact-button` 获取最新版，然后启用 **手动压缩上下文**。
@@ -37,7 +37,7 @@ dsh-manual-compact-button@2.0.0
 
 ### 下载 Release
 
-1. 打开 [Releases](https://github.com/fqscfqj/dsh-manual-compact-button/releases/latest)，下载 `dsh-manual-compact-button-2.0.0.zip`。
+1. 打开 [Releases](https://github.com/fqscfqj/dsh-manual-compact-button/releases/latest)，下载 `dsh-manual-compact-button-2.0.1.zip`。
 2. 解压到固定目录，确认该目录包含 `package.json`、`client.js` 和 `cordis.patch.yml`。
 3. 在 DSH 中打开 **插件 → 添加插件**，选择解压后的插件目录，启用 **手动压缩上下文**。
 4. 回到会话，点击输入框下方的上下文百分比。
@@ -83,7 +83,8 @@ git clone https://github.com/fqscfqj/dsh-manual-compact-button.git
 ## 兼容性与实现
 
 - 包声明兼容范围：`>=0.4.0-0 <0.5.0-0`，按 DSH 的语义化版本判定覆盖整个 `0.4.x` 系列，包括 `0.4.0` 的 alpha、beta、rc 以及后续 0.4 补丁版本的预发布和正式版；不包含 `0.3.x` 或 `0.5.x`。
-- 当前实际核对版本：**DSH `0.4.0-alpha.1`**。范围声明不等于对尚未发布版本做过实机测试。
+- 兼容 DSH `0.4.1` 的会话快照：优先读取 `inbox.hasUnsettled`；在 `0.4.0` 上回退读取旧的 `pendingSubmissions`。
+- 当前实际核对版本：**DSH `0.4.1-alpha.1`**（同时保留对 `0.4.0` 的兼容读取）。范围声明不等于对尚未发布版本做过实机测试。
 - 适用于 DSH 桌面版和提供相同 Client 插槽、投影、菜单主题与 CSS 锚点定位支持的 Web GUI。
 - 依赖会话中的官方 `/compact` 命令；插件不会擅自启用其他压缩后端。
 
@@ -101,10 +102,10 @@ ctx.remote.commands.execute(sessionId, '/compact', [])
 
 ### 已知限制
 
-- 隐藏重复读数的 CSS 仍依赖 `data-composer-dock` 与末尾原生 `span` 结构；该结构已在 0.4.0-alpha.1 源码中核对，但未发布的新 0.4.x 若改变接口或 DOM，仍可能需要后续适配。
+- 隐藏重复读数的 CSS 仍依赖 `data-composer-dock` 与末尾原生 `span` 结构；该结构已在 0.4.1-alpha.1 源码中核对，但未发布的新 0.4.x 若改变接口或 DOM，仍可能需要后续适配。
 - 触发器悬停提示采用系统 `title`，不是原生 DSH Tooltip；主体浮窗使用相同菜单样式。
 - 关闭浮窗后的操作状态在当前页面内保留；刷新页面会清空插件的临时状态，实际命令历史仍由 DSH 管理。
-- `0.4.0-alpha.1` 已确认插件通过兼容性检查并在插件页启用；0.4.x 的亮暗主题实显、真实压缩完成路径及读屏行为尚未完整动态验收。
+- `0.4.1-alpha.1` 已确认插件通过兼容性检查、Client 槽位活跃，上下文浮窗正常显示“压缩对话”按钮；真实压缩完成路径、暗色实显及读屏行为尚未完整动态验收。
 - 本插件不是 DeepSeek 或 Microsoft 官方产品；Copilot 仅用于描述按钮设计参考。
 
 ## 常见问题
@@ -133,7 +134,7 @@ npm test
 npm pack --dry-run
 ```
 
-目前有 9 项静态契约测试，覆盖官方接口、0.4 注入键、原生样式与定位参数、资源、主题、键盘/状态标记、结果文案约束、清理约束，以及整个 0.4.x 系列的兼容范围。
+目前有 10 项静态契约测试，覆盖官方接口、0.4 注入键、0.4.1 会话快照兼容、原生样式与定位参数、资源、主题、键盘/状态标记、结果文案约束、清理约束，以及整个 0.4.x 系列的兼容范围。
 这些测试不等同于真实浏览器交互测试。GitHub Actions 在推送、拉取请求和版本标签时执行检查。
 
 | 文件 | 用途 |
@@ -159,9 +160,9 @@ npm pack --dry-run
 A plugin-only manual context compaction button for DeepSeek Harness. It matches the current context usage popover
 and adds a Copilot-style **Compact conversation** action. No DSH rebuild or installation-file patch is required.
 
-Install `dsh-manual-compact-button@2.0.0` (or `dsh-manual-compact-button` for latest) through the DSH plugin manager.
-Version `2.0.0` is live; `0.0.0-stage` is only npm's initial placeholder and should not be installed.
-DSH `0.3.x` users should stay on `1.1.x`.
+Install `dsh-manual-compact-button@2.0.1` (or `dsh-manual-compact-button` for latest) through the DSH plugin manager.
+Version `2.0.1` is live; `0.0.0-stage` is only npm's initial placeholder and should not be installed.
+DSH `0.3.x` users should stay on `1.1.x`. Version `2.0.1` fixes DSH `0.4.1` snapshot compatibility and keeps `0.4.0` working.
 The package is available on [npm](https://www.npmjs.com/package/dsh-manual-compact-button).
 Alternatively, download the ZIP from [Releases](https://github.com/fqscfqj/dsh-manual-compact-button/releases/latest), extract it to a
 permanent directory, and select that directory in **Plugins → Add plugin**. Keep the directory after installation.
@@ -169,6 +170,7 @@ Open a conversation, wait until it is idle, click the context percentage, then c
 
 The action calls the official `/compact` command, preserves the draft, shows progress while running, and does not add
 automatic compaction. The popover keeps no result text; outcomes and errors stay in the main conversation. Verified
-against DSH `0.4.0-alpha.1`. Its `engines.dsh` range covers every `0.4.x` prerelease and stable release and excludes
+against DSH `0.4.1-alpha.1`, where the popover and compact button are visible. Version `2.0.1` reads the new
+`inbox.hasUnsettled` snapshot field with a `pendingSubmissions` fallback for `0.4.0`. Its `engines.dsh` range covers every `0.4.x` prerelease and stable release and excludes
 `0.3.x` and `0.5.x`. Static tests and live plugin registration on the light theme have been checked; complete UI
 interaction, dynamic compaction and dark-theme audits remain pending.

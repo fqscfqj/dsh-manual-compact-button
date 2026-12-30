@@ -147,7 +147,9 @@ window.__ModuleLoader__.load({
     function CompactButton({ useSession, useAccess, useOperation, executeCompact, t }) {
       const running = useSession(s => s.running);
       const ready = useSession(s => s.openState === 'open' && !s.removed && !s.subagent);
-      const pending = useSession(s => s.pendingSubmissions.length > 0);
+      // DSH 0.4.1 replaced pendingSubmissions with the reconciled inbox; keep
+      // the 0.4.0 snapshot fallback while the manifest still declares 0.4.x.
+      const pending = useSession(s => s.inbox ? s.inbox.hasUnsettled : (s.pendingSubmissions?.length ?? 0) > 0);
       const access = useAccess('commands/execute');
       // The operation source survives closing this popover, but belongs to the
       // plugin's lifetime. No summary algorithm or Session history is duplicated.
